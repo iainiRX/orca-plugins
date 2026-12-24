@@ -1,0 +1,131 @@
+{
+  "revision": "zh.1",
+  "validatedWith": "1.4.320",
+  "plugins": [
+    {
+      "directory": "plugins/agent-board",
+      "upstreamVersion": "0.3.0",
+      "originalId": "0xnicholasy.agent-board",
+      "localId": "local.agent-board",
+      "engine": ">=1.4.300",
+      "execution": "trusted-worker",
+      "capabilities": [
+        "workspace:read",
+        "workspace:write",
+        "agent:read",
+        "storage:own"
+      ],
+      "upstream": "https://github.com/0xnicholasy/orca-agent-board",
+      "packageRepository": "https://github.com/stablyai/orca-community-mirror.git",
+      "packageCommit": "1150926ad01574996d1280867cd49e2b805e9c40",
+      "packagePath": ".",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 0xnicholasy"
+    },
+    {
+      "directory": "plugins/session-check",
+      "upstreamVersion": "1.2.0",
+      "originalId": "brodesigns.session-check",
+      "localId": "local.session-check",
+      "engine": ">=1.4.259",
+      "execution": "trusted-worker",
+      "capabilities": [
+        "workspace:read",
+        "workspace:write",
+        "agent:read",
+        "storage:own",
+        "settings:own",
+        "notifications:show"
+      ],
+      "upstream": "https://github.com/brodesigns/orca-session-check",
+      "packageRepository": "https://github.com/stablyai/orca-community-mirror.git",
+      "packageCommit": "bb2f77a243cbace5cd3ef120475c281a67b925ae",
+      "packagePath": ".",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 BroDesigns"
+    },
+    {
+      "directory": "plugins/skill-usage",
+      "upstreamVersion": "1.1.0",
+      "originalId": "brodesigns.skill-usage",
+      "localId": "local.skill-usage",
+      "engine": ">=1.4.248",
+      "execution": "trusted-worker",
+      "capabilities": [
+        "storage:own",
+        "agent:read",
+        "workspace:read"
+      ],
+      "upstream": "https://github.com/brodesigns/orca-skill-usage",
+      "packageRepository": "https://github.com/stablyai/orca-community-mirror.git",
+      "packageCommit": "1594dd4de82d9756bdf09886406d0299a19ce433",
+      "packagePath": ".",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 BroDesigns"
+    },
+    {
+      "directory": "plugins/podwatch",
+      "upstreamVersion": "0.4.8",
+      "originalId": "contextum-ai.board-panel",
+      "localId": "local.board-panel",
+      "engine": ">=1.4.248",
+      "execution": "trusted-worker",
+      "capabilities": [
+        "settings:own",
+        "workspace:read",
+        "workspace:write"
+      ],
+      "upstream": "https://github.com/Contextum-AI/orca-board",
+      "packageRepository": "https://github.com/stablyai/orca-community-mirror.git",
+      "packageCommit": "3b2bf0b0cb63896ca7f7739fdca86889649cf774",
+      "packagePath": "orca-panel",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Contextum AI & Data Solutions GmbH"
+    },
+    {
+      "directory": "plugins/excalidraw",
+      "upstreamVersion": "2.6.0",
+      "originalId": "stablyai.orca-excalidraw",
+      "localId": "local.zh-excalidraw",
+      "engine": ">=1.4.248",
+      "execution": "sandboxed-ui",
+      "capabilities": [],
+      "upstream": "https://github.com/stablyai/orca-plugins/tree/main/plugins/excalidraw",
+      "packageRepository": "https://github.com/stablyai/orca-plugins.git",
+      "packageCommit": "10dec87a2f0add5244484b6a76db5d24f88570ce",
+      "packagePath": "plugins/excalidraw",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Lovecast Inc."
+    },
+    {
+      "directory": "plugins/image-markup",
+      "upstreamVersion": "2.0.1",
+      "originalId": "stablyai.orca-image-markup",
+      "localId": "local.zh-image-markup",
+      "engine": ">=1.4.248",
+      "execution": "sandboxed-ui",
+      "capabilities": [],
+      "upstream": "https://github.com/stablyai/orca-plugins/tree/main/plugins/image-markup",
+      "packageRepository": "https://github.com/stablyai/orca-plugins.git",
+      "packageCommit": "7052077d75e572688be3c7bc3d1e6826f88fc3ed",
+      "packagePath": "plugins/image-markup",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Lovecast Inc."
+    },
+    {
+      "directory": "plugins/better-markdown-preview",
+      "upstreamVersion": "1.0.4",
+      "originalId": "sumonta056.better-markdown-preview",
+      "localId": "local.better-markdown-preview",
+      "engine": ">=1.4.248",
+      "execution": "sandboxed-ui",
+      "capabilities": [],
+      "upstream": "https://github.com/Sumonta056/orca-better-markdown-preview",
+      "packageRepository": "https://github.com/stablyai/orca-community-mirror.git",
+      "packageCommit": "57f3776e653fefaa4b2e3fe4073f7a83b191c7a2",
+      "packagePath": ".",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Sumonta Saha Mridul"
+    }
+  ]
+}

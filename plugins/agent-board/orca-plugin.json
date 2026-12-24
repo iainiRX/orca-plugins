@@ -1,0 +1,208 @@
+{
+  "manifestVersion": 2,
+  "id": "agent-board",
+  "name": "Agent Board（智能体看板·本地中文版）",
+  "version": "0.3.0",
+  "description": "按项目或状态查看智能体会话，快速定位需要你处理的事项。",
+  "author": {
+    "name": "0xnicholasy",
+    "url": "https://github.com/0xnicholasy"
+  },
+  "repository": "https://github.com/0xnicholasy/orca-agent-board",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "cover": {
+    "path": "media/cover.png",
+    "alt": "智能体看板界面"
+  },
+  "screenshots": [
+    {
+      "path": "media/screenshot-projects.png",
+      "caption": "智能体看板界面示例 1",
+      "alt": "智能体看板界面示例 1"
+    },
+    {
+      "path": "media/screenshot-status.png",
+      "caption": "智能体看板界面示例 2",
+      "alt": "智能体看板界面示例 2"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.300"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "board",
+        "title": "智能体看板",
+        "icon": "agent",
+        "entry": "panel/index.html",
+        "ui": "html"
+      }
+    ],
+    "commands": [
+      {
+        "id": "agents.nextChat",
+        "title": "智能体 · 跳到下一条需要处理的会话"
+      },
+      {
+        "id": "agents.nextProject",
+        "title": "智能体 · 下一个项目或状态组"
+      },
+      {
+        "id": "agents.previousProject",
+        "title": "智能体 · 上一个项目或状态组"
+      },
+      {
+        "id": "agents.nextChatInProject",
+        "title": "智能体 · 当前项目或状态组的下一条会话"
+      },
+      {
+        "id": "agents.previousChatInProject",
+        "title": "智能体 · 当前项目或状态组的上一条会话"
+      },
+      {
+        "id": "agents.showPanel",
+        "title": "智能体 · 显示智能体面板"
+      },
+      {
+        "id": "agents.project1",
+        "title": "智能体 · 转到项目 1（或状态组 1）"
+      },
+      {
+        "id": "agents.project2",
+        "title": "智能体 · 转到项目 2（或状态组 2）"
+      },
+      {
+        "id": "agents.project3",
+        "title": "智能体 · 转到项目 3（或状态组 3）"
+      },
+      {
+        "id": "agents.project4",
+        "title": "智能体 · 转到项目 4（或状态组 4）"
+      },
+      {
+        "id": "agents.project5",
+        "title": "智能体 · 转到项目 5（或状态组 5）"
+      },
+      {
+        "id": "agents.project6",
+        "title": "智能体 · 转到项目 6"
+      },
+      {
+        "id": "agents.project7",
+        "title": "智能体 · 转到项目 7"
+      },
+      {
+        "id": "agents.project8",
+        "title": "智能体 · 转到项目 8"
+      },
+      {
+        "id": "agents.project9",
+        "title": "智能体 · 转到项目 9"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "agents.nextChat",
+        "key": "Mod+Shift+U"
+      },
+      {
+        "command": "agents.nextProject",
+        "key": "Mod+Alt+]"
+      },
+      {
+        "command": "agents.previousProject",
+        "key": "Mod+Alt+["
+      },
+      {
+        "command": "agents.nextChatInProject",
+        "key": "Mod+Alt+."
+      },
+      {
+        "command": "agents.previousChatInProject",
+        "key": "Mod+Alt+,"
+      },
+      {
+        "command": "agents.showPanel",
+        "key": "Mod+Shift+J"
+      },
+      {
+        "command": "agents.project1",
+        "key": "Mod+Alt+1"
+      },
+      {
+        "command": "agents.project2",
+        "key": "Mod+Alt+2"
+      },
+      {
+        "command": "agents.project3",
+        "key": "Mod+Alt+3"
+      },
+      {
+        "command": "agents.project4",
+        "key": "Mod+Alt+4"
+      },
+      {
+        "command": "agents.project5",
+        "key": "Mod+Alt+5"
+      },
+      {
+        "command": "agents.project6",
+        "key": "Mod+Alt+6"
+      },
+      {
+        "command": "agents.project7",
+        "key": "Mod+Alt+7"
+      },
+      {
+        "command": "agents.project8",
+        "key": "Mod+Alt+8"
+      },
+      {
+        "command": "agents.project9",
+        "key": "Mod+Alt+9"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "next-chat",
+        "text": "智能体",
+        "icon": "agent",
+        "tooltip": "转到下一条需要处理的会话 (Cmd/Ctrl+Shift+U)",
+        "command": "agents.nextChat"
+      }
+    ],
+    "events": [
+      {
+        "on": "agent.status.changed"
+      },
+      {
+        "on": "workspace.removed"
+      },
+      {
+        "on": "workspace.created"
+      },
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "storage:own"
+    }
+  ]
+}

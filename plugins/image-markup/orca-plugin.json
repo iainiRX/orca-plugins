@@ -1,0 +1,38 @@
+{
+  "manifestVersion": 2,
+  "id": "zh-image-markup",
+  "name": "Image Markup（图片标注·本地中文版）",
+  "version": "2.0.1",
+  "execution": "sandboxed-ui",
+  "description": "在图片上绘制、添加文字和编号、遮盖敏感区域，并保存或导出副本。",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/image-markup",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "markup",
+        "title": "标注",
+        "extensions": [
+          ".png",
+          ".jpg",
+          ".jpeg",
+          ".webp",
+          ".gif",
+          ".bmp",
+          ".avif"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "contentKind": "bytes"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.webp",
+    "alt": "图片标注界面"
+  }
+}

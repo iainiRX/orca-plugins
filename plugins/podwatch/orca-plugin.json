@@ -1,0 +1,98 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "board-panel",
+  "name": "Podwatch（编排看板·本地中文版）",
+  "version": "0.4.8",
+  "description": "在侧栏或 .orcaboard 文件中查看任务树、智能体、审批、消息及回放，支持本机和多个看板服务器。",
+  "author": {
+    "name": "Contextum AI & Data Solutions GmbH"
+  },
+  "repository": "https://github.com/Contextum-AI/orca-board",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "编排看板界面"
+  },
+  "screenshots": [
+    {
+      "path": "assets/board.png",
+      "alt": "编排看板界面示例 1",
+      "caption": "编排看板界面示例 1"
+    },
+    {
+      "path": "assets/side-panel.png",
+      "alt": "编排看板界面示例 2",
+      "caption": "编排看板界面示例 2"
+    },
+    {
+      "path": "assets/health.png",
+      "alt": "编排看板界面示例 3",
+      "caption": "编排看板界面示例 3"
+    },
+    {
+      "path": "assets/dark.png",
+      "alt": "编排看板界面示例 4",
+      "caption": "编排看板界面示例 4"
+    }
+  ],
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "board",
+        "title": "Podwatch 看板",
+        "icon": "layers",
+        "entry": "shared/static/index.html",
+        "ui": "html"
+      },
+      {
+        "id": "compact",
+        "title": "Podwatch 看板（精简）",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "board",
+        "title": "Podwatch 看板",
+        "extensions": [
+          ".orcaboard"
+        ],
+        "entry": "editor/index.html",
+        "frame": "isolated"
+      }
+    ],
+    "settings": [
+      {
+        "key": "sources",
+        "title": "看板数据源",
+        "description": "每行填写一个“标签 = 地址”。local 表示本机 Orca，无需服务器。其他地址须为 http://127.0.0.1:<端口>（也支持 localhost 和 [::1]）或 https://<主机名>，不得带路径。示例为 This desktop = local，下一行可填 构建服务器 = https://board.example.ts.net。",
+        "type": "string",
+        "default": "This desktop = local",
+        "multiline": true,
+        "maxLength": 2000,
+        "placeholder": "This desktop = local"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "manifestVersion": 2,
+  "id": "zh-excalidraw",
+  "name": "Excalidraw（绘图·本地中文版）",
+  "version": "2.6.0",
+  "execution": "sandboxed-ui",
+  "description": "绘制并编辑 Excalidraw 图表、Obsidian 绘图笔记和嵌入图表的 SVG、PNG 图片。",
+  "license": "MIT",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/excalidraw",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "excalidraw",
+        "title": "Excalidraw 绘图",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw",
+          ".excalidraw.json"
+        ],
+        "entry": "editor/index.html",
+        "priority": "default",
+        "frame": "isolated"
+      },
+      {
+        "id": "excalidraw-markdown",
+        "title": "Excalidraw 绘图",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw.md"
+        ],
+        "entry": "editor/markdown.html",
+        "priority": "default",
+        "frame": "isolated"
+      },
+      {
+        "id": "excalidraw-svg",
+        "title": "Excalidraw 绘图",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw.svg"
+        ],
+        "entry": "editor/image.html",
+        "priority": "default",
+        "frame": "isolated"
+      },
+      {
+        "id": "excalidraw-png",
+        "title": "Excalidraw 绘图",
+        "icon": "images/tab-icon.png",
+        "extensions": [
+          ".excalidraw.png"
+        ],
+        "entry": "editor/image.html",
+        "priority": "default",
+        "contentKind": "bytes",
+        "frame": "isolated"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "drawing",
+        "title": "新建 Excalidraw 绘图",
+        "extension": ".excalidraw",
+        "template": "templates/empty.excalidraw",
+        "icon": "images/tab-icon.png"
+      }
+    ]
+  },
+  "capabilities": [],
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "绘图界面"
+  },
+  "screenshots": [
+    {
+      "path": "images/editing.png",
+      "alt": "绘图界面示例 1",
+      "caption": "绘图界面示例 1"
+    },
+    {
+      "path": "images/dark.png",
+      "alt": "绘图界面示例 2",
+      "caption": "绘图界面示例 2"
+    }
+  ]
+}

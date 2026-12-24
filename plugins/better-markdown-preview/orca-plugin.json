@@ -1,0 +1,51 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "better-markdown-preview",
+  "name": "Better Markdown Preview（Markdown 预览·本地中文版）",
+  "version": "1.0.4",
+  "description": "预览和编辑 Markdown，支持代码高亮、图表、表格与缩放。",
+  "author": {
+    "name": "Sumonta Saha Mridul",
+    "url": "https://github.com/Sumonta056"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/Sumonta056/orca-better-markdown-preview",
+  "icon": "images/icon.png",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "sandboxed-ui",
+  "pluginApi": 1,
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Markdown 预览界面"
+  },
+  "screenshots": [
+    {
+      "path": "images/tables.png",
+      "alt": "Markdown 预览界面示例 1",
+      "caption": "Markdown 预览界面示例 1"
+    },
+    {
+      "path": "images/diagram.png",
+      "alt": "Markdown 预览界面示例 2",
+      "caption": "Markdown 预览界面示例 2"
+    }
+  ],
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "better-markdown-preview",
+        "title": "预览",
+        "extensions": [
+          ".md",
+          ".markdown",
+          ".mdx"
+        ],
+        "entry": "editor/index.html",
+        "frame": "isolated"
+      }
+    ]
+  }
+}

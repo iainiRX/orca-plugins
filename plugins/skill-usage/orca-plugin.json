@@ -1,0 +1,81 @@
+{
+  "manifestVersion": 2,
+  "id": "skill-usage",
+  "name": "Skill Usage（技能用量·本地中文版）",
+  "version": "1.1.0",
+  "description": "统计技能、MCP、智能体和插件的使用频率及上下文开销。",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "skill-usage",
+        "title": "技能用量",
+        "icon": "blocks",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "hooks": [
+      {
+        "event": "agent.tool.after"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "workspace:read"
+    }
+  ],
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "技能用量界面"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-overview.png",
+      "alt": "技能用量界面示例 1",
+      "caption": "技能用量界面示例 1"
+    },
+    {
+      "path": "assets/screenshot-skills.png",
+      "alt": "技能用量界面示例 2",
+      "caption": "技能用量界面示例 2"
+    },
+    {
+      "path": "assets/screenshot-project.png",
+      "alt": "技能用量界面示例 3",
+      "caption": "技能用量界面示例 3"
+    },
+    {
+      "path": "assets/screenshot-unused.png",
+      "alt": "技能用量界面示例 4",
+      "caption": "技能用量界面示例 4"
+    },
+    {
+      "path": "assets/screenshot-gone.png",
+      "alt": "技能用量界面示例 5",
+      "caption": "技能用量界面示例 5"
+    },
+    {
+      "path": "assets/screenshot-access.png",
+      "alt": "技能用量界面示例 6",
+      "caption": "技能用量界面示例 6"
+    }
+  ]
+}

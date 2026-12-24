@@ -1,0 +1,169 @@
+{
+  "manifestVersion": 2,
+  "id": "session-check",
+  "name": "Session Check（会话检查·本地中文版）",
+  "version": "1.2.0",
+  "description": "检查工作树中的未提交文件、敏感文件、未推送提交和智能体状态。",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "session-check",
+        "title": "会话检查",
+        "icon": "layers",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ],
+    "commands": [
+      {
+        "id": "refresh",
+        "title": "会话检查 · 重新扫描工作树"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "sessions",
+        "text": "会话",
+        "icon": "layers",
+        "tone": "neutral",
+        "tooltip": "有未提交文件的工作树",
+        "command": "refresh"
+      }
+    ],
+    "settings": [
+      {
+        "key": "baseBranch",
+        "title": "基准分支",
+        "description": "用于判断是否已合并的分支，例如 origin/main。留空时从 origin/HEAD 检测。",
+        "type": "string",
+        "default": "",
+        "placeholder": "origin/main"
+      },
+      {
+        "key": "intervalSeconds",
+        "title": "刷新间隔（秒）",
+        "description": "面板打开时每隔 10 至 300 秒重新扫描。",
+        "type": "number",
+        "default": 30
+      },
+      {
+        "key": "backgroundSeconds",
+        "title": "后台刷新间隔（秒）",
+        "description": "面板未打开时每隔 30 至 600 秒更新状态栏，0 表示关闭定时刷新，仍响应智能体和工作区事件。",
+        "type": "number",
+        "default": 120
+      },
+      {
+        "key": "notifyOnAgentDone",
+        "title": "智能体结束时通知",
+        "description": "智能体结束后若有未提交文件、新文件或未推送提交，则显示桌面通知。每个工作树每 10 分钟最多通知一次。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "warnSensitive",
+        "title": "敏感文件提醒",
+        "description": "提醒未忽略或已跟踪的敏感文件（如 .env、私钥、凭据）及 node_modules 等无关文件。只检查文件名，不读取内容。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "language",
+        "title": "语言",
+        "description": "设置面板、状态栏和通知的语言。自动模式跟随 Orca，无法识别时使用英语。",
+        "type": "string",
+        "default": "zh",
+        "enum": [
+          "auto",
+          "zh",
+          "en",
+          "de",
+          "es"
+        ],
+        "enumLabels": [
+          "自动",
+          "简体中文",
+          "English",
+          "Deutsch",
+          "Español"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "workspace.created"
+      },
+      {
+        "on": "workspace.removed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "settings:own"
+    },
+    {
+      "kind": "notifications:show"
+    }
+  ],
+  "cover": {
+    "path": "assets/cover.png",
+    "alt": "会话检查界面"
+  },
+  "screenshots": [
+    {
+      "path": "assets/screenshot-overview.png",
+      "alt": "会话检查界面示例 1",
+      "caption": "会话检查界面示例 1"
+    },
+    {
+      "path": "assets/screenshot-alerts.png",
+      "alt": "会话检查界面示例 2",
+      "caption": "会话检查界面示例 2"
+    },
+    {
+      "path": "assets/screenshot-details.png",
+      "alt": "会话检查界面示例 3",
+      "caption": "会话检查界面示例 3"
+    },
+    {
+      "path": "assets/screenshot-verdicts.png",
+      "alt": "会话检查界面示例 4",
+      "caption": "会话检查界面示例 4"
+    },
+    {
+      "path": "assets/screenshot-languages.png",
+      "alt": "会话检查界面示例 5",
+      "caption": "会话检查界面示例 5"
+    },
+    {
+      "path": "assets/screenshot-access.png",
+      "alt": "会话检查界面示例 6",
+      "caption": "会话检查界面示例 6"
+    }
+  ]
+}
